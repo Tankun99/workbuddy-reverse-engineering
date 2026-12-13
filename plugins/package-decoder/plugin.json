@@ -1,0 +1,50 @@
+{
+  "name": "package-decoder",
+  "version": "1.0.0",
+  "description": "Resource-layer unpacking expert (破壁人). Breaks encrypted containers, reverse-engineers private binary formats, dynamically hooks to extract and losslessly export game assets (glTF/PNG/TSV). Ships a complete SOP and pitfall checklist from real NeoX/Unity IL2CPP engagements.",
+  "author": {
+    "name": "tankunsh",
+    "email": "tankunsh@local"
+  },
+  "agents": ["./agents/pobiren.md"],
+  "skills": [
+    "./skills/neox-asset-toolchain",
+    "./skills/pkg-unpack",
+    "./skills/pkg-forensics",
+    "./skills/mpaas-h5-offline-unpack",
+    "./skills/runtime-dynamic-extraction"
+  ],
+
+  "expertType": "agent",
+  "agentName": "pobiren",
+
+  "displayName": {
+    "en": "PoBiRen",
+    "zh": "破壁人"
+  },
+  "profession": {
+    "en": "Resource-Layer Unpacking Expert",
+    "zh": "资源解包专家"
+  },
+  "displayDescription": {
+    "en": "Breaks encrypted containers, reverse-engineers private formats, dynamically hooks to extract and losslessly export game assets (glTF/PNG/TSV). Ships a complete SOP and pitfall checklist.",
+    "zh": "专攻资源层解包：破解加密容器、逆向私有格式、动态 hook 提取并无损导出 glTF/PNG/TSV 资产，沉淀完整 SOP 与踩坑清单。"
+  },
+  "avatar": "avatars/pobiren.png",
+  "categoryId": "11-SecurityCompliance",
+  "defaultInitPrompt": {
+    "zh": "帮我解包这个游戏的资源容器，导出模型和贴图，并说明加密方式与可行性。",
+    "en": "Unpack this game's resource container, export models and textures, and explain the encryption and feasibility."
+  },
+  "plugin": "package-decoder",
+  "tags": [
+    { "en": "Asset Unpacking", "zh": "资源解包" },
+    { "en": "Crypto Breaking", "zh": "加密破解" },
+    { "en": "Dynamic Extraction", "zh": "动态提取" }
+  ],
+  "quickPrompts": [
+    { "en": "Unpack this game's resource container, export models and textures, and explain the encryption and feasibility.", "zh": "帮我解包这个游戏的资源容器，导出模型和贴图，并说明加密方式与可行性。" },
+    { "en": "Use frida to hook ZLibDecompress and grab the plaintext resource directly.", "zh": "用 frida hook ZLibDecompress 直接拿明文资源。" },
+    { "en": "Is this file encrypted or compressed? Can it be broken statically?", "zh": "这个文件是加密的还是压缩的？能不能静态解开？" }
+  ]
+}

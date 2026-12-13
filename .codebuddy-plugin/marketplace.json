@@ -1,0 +1,18 @@
+{
+  "name": "my-experts",
+  "description": "my-experts marketplace (auto-generated)",
+  "plugins": [
+    {
+      "name": "package-decoder",
+      "source": "./plugins/package-decoder",
+      "description": "Decode game installer packages: unpack encrypted containers, reverse-engineer binary resource formats, and export reusable assets for engine development.",
+      "version": "1.0.0"
+    },
+    {
+      "name": "reverse-engineering-expert",
+      "source": "./plugins/reverse-engineering-expert",
+      "description": "Decompilation and reverse engineering expert that reconstructs source code structure, control flow and data definitions from compiled artifacts with explicit evidence and confidence.",
+      "version": "1.0.0"
+    }
+  ]
+}

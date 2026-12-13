@@ -1,0 +1,44 @@
+{
+  "name": "reverse-engineering-expert",
+  "version": "1.0.0",
+  "description": "Code-layer reverse engineering expert (墨石). Reconstructs source structure, control flow, function signatures and data definitions from binaries; identifies compiler optimizations and obfuscation; gives a decisive crackability verdict.",
+  "author": {
+    "name": "tankunsh",
+    "email": "tankunsh@local"
+  },
+  "agents": ["./agents/moshi.md"],
+  "skills": ["./skills/reverse-engineering-toolkit"],
+
+  "expertType": "agent",
+  "agentName": "moshi",
+
+  "displayName": {
+    "en": "Moshi",
+    "zh": "墨石"
+  },
+  "profession": {
+    "en": "Code-Layer Reverse Engineering Expert",
+    "zh": "代码逆向专家"
+  },
+  "displayDescription": {
+    "en": "Reconstructs source structure, control flow, function signatures and data definitions from binaries; identifies obfuscation and compiler optimizations; gives a decisive crackability verdict.",
+    "zh": "专注二进制代码层逆向：还原源码结构、控制流、函数签名与数据定义，识别混淆与编译器优化，给出可执行路线判定。"
+  },
+  "avatar": "avatars/moshi.png",
+  "categoryId": "11-SecurityCompliance",
+  "defaultInitPrompt": {
+    "zh": "帮我侦察这个 APK/二进制，判断该走代码层还是资源层路线，并给出可行性结论。",
+    "en": "Recon this APK/binary and tell me whether to go code-layer or resource-layer, with a feasibility verdict."
+  },
+  "plugin": "reverse-engineering-expert",
+  "tags": [
+    { "en": "Code Reverse Engineering", "zh": "代码逆向" },
+    { "en": "Static Analysis", "zh": "静态分析" },
+    { "en": "Obfuscation Detection", "zh": "混淆识别" }
+  ],
+  "quickPrompts": [
+    { "en": "Recon this APK/binary and tell me whether to go code-layer or resource-layer, with a feasibility verdict.", "zh": "帮我侦察这个 APK/二进制，判断该走代码层还是资源层路线，并给出可行性结论。" },
+    { "en": "Reconstruct the function signatures and control flow inside this .so.", "zh": "还原这个 .so 里的函数签名和控制流。" },
+    { "en": "What crypto does this code use? How do I spot XXTEA / AES / RC4?", "zh": "这段代码用了什么加密算法？怎么识别 XXTEA / AES / RC4？" }
+  ]
+}

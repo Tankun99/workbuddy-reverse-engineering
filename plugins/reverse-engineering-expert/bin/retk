@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""retk — Reverse Engineering Toolkit 统一入口
+
+把 skills/reverse-engineering-toolkit/scripts/ 下的原子脚本收成一条命令。
+可直接在命令行使用，无需进入对话。
+
+用法:
+    python3 retk identify <file>          # 定性侦察（格式/架构/指纹/熵/路由）
+    python3 retk entropy  <file>          # 分块熵扫描，定位加密/压缩区段
+    python3 retk strings  <file> --classify
+    python3 retk il2cpp   <apk|dir>       # Unity IL2CPP 专项探针
+    python3 retk tools                    # 盘点本机逆向工具链
+    python3 retk triage   <file>          # 一键：identify + entropy + strings(分类摘要)
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
+SCRIPTS = Path(__file__).resolve().parent.parent / "skills" / "reverse-engineering-toolkit" / "scripts"
+
+COMMANDS = {
+    "identify": "identify_artifact.py",
+    "entropy": "section_entropy.py",
+    "strings": "strings_extract.py",
+    "il2cpp": "unity_il2cpp_probe.py",
+    "tools": "toolchain_check.py",
+}
+
+
+def run(script, args):
+    path = SCRIPTS / script
+    if not path.is_file():
+        print("找不到脚本: %s" % path, file=sys.stderr)
+        return 2
+    cmd = [sys.executable, str(path)] + list(args)
+    sys.stdout.flush()
+    sys.stderr.flush()
+    return subprocess.call(cmd)
+
+
+def usage(code=1):
+    print(__doc__)
+    print("可用子命令: %s, triage" % ", ".join(sorted(COMMANDS)))
+    return code
+
+
+def main(argv):
+    if len(argv) < 2 or argv[1] in ("help",):
+        return usage(1)
+    if argv[1] in ("-h", "--help"):
+        return usage(0)
+    cmd = argv[1]
+    rest = argv[2:]
+
+    if cmd in COMMANDS:
+        if cmd != "tools" and not rest:
+            print("用法: python3 retk %s <target> [选项]" % cmd, file=sys.stderr)
+            return 1
+        return run(COMMANDS[cmd], rest)
+
+    if cmd == "triage":
+        if not rest:
+            print("用法: python3 retk triage <target>", file=sys.stderr)
+            return 1
+        target = rest[0]
+        print("### 1/3 定性侦察 ###", flush=True)
+        run(COMMANDS["identify"], [target])
+        print("\n### 2/3 熵值分布 ###", flush=True)
+        run(COMMANDS["entropy"], [target, "--top", "10"])
+        print("\n### 3/3 字符串线索（分类） ###", flush=True)
+        run(COMMANDS["strings"], [target, "--classify", "--max", "10"])
+        return 0
+
+    print("未知子命令: %s" % cmd, file=sys.stderr)
+    return usage()
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

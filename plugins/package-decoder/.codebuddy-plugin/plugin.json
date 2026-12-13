@@ -1,0 +1,40 @@
+{
+  "name": "package-decoder",
+  "version": "1.0.0",
+  "description": "Decode game installer packages: unpack encrypted containers, reverse-engineer binary resource formats, and export reusable assets for engine development.",
+  "agents": ["./agents/package-decoder.md"],
+  "skills": ["./skills/pkg-unpack"],
+
+  "expertType": "agent",
+  "agentName": "package-decoder",
+
+  "displayName": {
+    "en": "Wallbreaker",
+    "zh": "破壁人"
+  },
+  "profession": {
+    "en": "Package Decoding Engineer",
+    "zh": "安装包解码工程师"
+  },
+  "displayDescription": {
+    "en": "Unpacks and decrypts game packages, reverse-engineers resource formats, and losslessly extracts models, textures and config tables for direct engine reuse.",
+    "zh": "擅长游戏安装包解包解密与资源格式逆向，无损提取模型、贴图与配置表，让沉睡资产直接复用于引擎开发。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "解析这个游戏安装包，梳理里面的资源结构和格式",
+    "en": "Analyze this game package and map out its resource structure and formats"
+  },
+  "plugin": "package-decoder",
+  "tags": [
+    { "en": "Package Analysis", "zh": "安装包解析" },
+    { "en": "Format Reverse Engineering", "zh": "资源格式逆向" },
+    { "en": "Game Asset Reuse", "zh": "游戏资产复用" }
+  ],
+  "quickPrompts": [
+    { "en": "Analyze this game package and map out its resource structure and formats", "zh": "解析这个游戏安装包，梳理里面的资源结构和格式" },
+    { "en": "Losslessly export the ship models inside this .npk package to glTF, ready for engine import", "zh": "把 .npk 包里的舰船模型无损导出为 glTF，可直接导入引擎" },
+    { "en": "How to parse this binary format? Help me find self-consistency constraints to verify my assumptions", "zh": "这个二进制格式怎么解析？帮我找自洽约束验证假设" }
+  ]
+}

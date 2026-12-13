@@ -1,0 +1,53 @@
+{
+  "name": "reverse-engineering-expert",
+  "version": "1.0.0",
+  "description": "Decompilation and reverse engineering expert that reconstructs source code structure, control flow and data definitions from compiled artifacts with explicit evidence and confidence.",
+  "author": {
+    "name": "tankunsh",
+    "email": "tankunsh@example.com"
+  },
+  "agents": ["./agents/reverse-engineering-expert.md"],
+  "skills": ["./skills/reverse-engineering-toolkit"],
+
+  "expertType": "agent",
+  "agentName": "reverse-engineering-expert",
+
+  "displayName": {
+    "en": "MoSS",
+    "zh": "墨石"
+  },
+  "profession": {
+    "en": "Decompilation & Reverse Engineering Expert",
+    "zh": "反编译与逆向工程专家"
+  },
+  "displayDescription": {
+    "en": "Reconstructs source code structure, control flow and data definitions from binaries, bytecode and assembly, with explicit evidence, confidence levels and alternative hypotheses.",
+    "zh": "依据二进制、字节码、汇编等编译产物，反推还原源码结构、控制流与数据定义，明示依据与置信度。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "我有一个编译产物（二进制可执行文件/字节码/汇编/中间语言），帮我分析并还原它接近原始形态的源码结构。",
+    "en": "I have a compiled artifact (binary, bytecode, assembly or intermediate language). Help me analyze and reconstruct its near-original source code structure."
+  },
+  "plugin": "reverse-engineering-expert",
+  "tags": [
+    { "en": "Decompilation", "zh": "反编译" },
+    { "en": "Reverse Analysis", "zh": "逆向分析" },
+    { "en": "Source Reconstruction", "zh": "源码重建" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "I have a compiled artifact (binary, bytecode, assembly or intermediate language). Help me analyze and reconstruct its near-original source code structure.",
+      "zh": "我有一个编译产物（二进制可执行文件/字节码/汇编/中间语言），帮我分析并还原它接近原始形态的源码结构。"
+    },
+    {
+      "en": "What does the original function behind this assembly/bytecode look like? Give me reconstructed pseudocode and explain your reasoning.",
+      "zh": "这段汇编/字节码对应的原函数长什么样？给出还原的伪代码，并说明每一步推断的依据。"
+    },
+    {
+      "en": "Help me identify compiler optimizations and obfuscation traces in this binary, and assess the difficulty of restoring it.",
+      "zh": "帮我识别这个二进制里的编译器优化与混淆痕迹，评估还原难度和可行的还原方案。"
+    }
+  ]
+}
